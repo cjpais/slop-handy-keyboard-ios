@@ -1,17 +1,18 @@
-//
-//  Handy_KeyboardApp.swift
-//  Handy Keyboard
-//
-//  Created by CJ Pais on 1/22/26.
-//
-
 import SwiftUI
 
 @main
 struct Handy_KeyboardApp: App {
+    @State private var dictationService = DictationService()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(dictationService: dictationService)
+                .onOpenURL { url in
+                    dictationService.handleURL(url)
+                }
+                .task {
+                    dictationService.startSession()
+                }
         }
     }
 }
